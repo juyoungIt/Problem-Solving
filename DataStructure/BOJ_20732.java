@@ -9,24 +9,18 @@ public class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         Set<String> proven = new HashSet<>();
         int n = Integer.parseInt(br.readLine());
+        StringTokenizer st;
         for (int i=1; i<=n; i++) {
-            String[] row = Arrays.stream(br.readLine().split("->"))
-                .map(String::trim)
-                .filter(e -> e.length() > 0)
-                .toArray(String[]::new);
-            if (row.length == 1) {
-                proven.add(row[0]);
-                continue;
-            }
-            String[] a = row[0].split(" ");
-            String b = row[1];
-            for (String e : a) {
-                if (!proven.contains(e)) {
+            st = new StringTokenizer(br.readLine());
+            while (true) {
+                String token = st.nextToken();
+                if (token.equals("->")) break;
+                if (!proven.contains(token)) {
                     System.out.println(i);
                     return;
                 }
             }
-            proven.add(b);
+            proven.add(st.nextToken());
         }
         System.out.println("correct");
         br.close();
